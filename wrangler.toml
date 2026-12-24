@@ -1,0 +1,15 @@
+name = "village-service-map"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[vars]
+SITE_NAME_BN = "গ্রাম সেবা ম্যাপ"
+SITE_NAME_EN = "Village Service Map"
+# Set this once you have your own domain, for example "https://example.com". Empty = use the address the visitor opened.
+SITE_URL = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "village-service-map"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

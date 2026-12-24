@@ -1,0 +1,30 @@
+# Publishes the site to your Cloudflare account on every push to main.
+# Needs three repository secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ADMIN_PASSWORD
+name: Deploy
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: deploy }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Set up and publish
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then 
+            if [ "$GITHUB_EVENT_NAME" = push ]; then echo "::warning::Not published: add the three secrets, then run Deploy. See docs/DEPLOY.md"; exit 0; fi
+            echo "::error::Not published: add the three secrets first, see docs/DEPLOY.md"; exit 1
+          fi
+          npm run setup

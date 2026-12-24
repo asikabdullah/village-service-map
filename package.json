@@ -1,0 +1,25 @@
+{
+  "name": "village-service-map",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "seed:build": "node scripts/build-seed.mjs",
+    "db:local": "wrangler d1 migrations apply DB --local && wrangler d1 execute DB --local --file seed/01_areas.sql && wrangler d1 execute DB --local --file seed/02_feni-sadar.sql",
+    "dev": "npm run build && wrangler pages dev --port 8788",
+    "test": "node --test tests/*.test.mjs",
+    "setup": "node scripts/setup.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "SEE LICENSE",
+  "devDependencies": {
+    "@fontsource/hind-siliguri": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "esbuild": "^0.28.2",
+    "leaflet": "^1.9.4",
+    "lucide-static": "^1.96.0",
+    "wrangler": "^4.177.0"
+  },
+  "type": "module"
+}

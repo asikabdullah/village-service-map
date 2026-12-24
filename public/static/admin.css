@@ -1,0 +1,9 @@
+.admin .top .wrap{flex-wrap:wrap}.admin .top button{color:#fff;background:none;border:0;min-height:48px;padding:8px 12px;font:600 16px var(--font);cursor:pointer}
+.tabs{background:#fff;border-bottom:1px solid var(--line)}.tabs .chips{margin:0 auto;padding-block:8px;max-width:1120px}.tabs .chip{cursor:pointer;font:400 16px var(--font)}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(144px,1fr));gap:16px}.nums b{display:block;font-size:22px;color:var(--green)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tools :is(input,select){min-height:48px;padding:8px 12px;border:1px solid var(--field);border-radius:12px;font:400 16px var(--font);flex:1 1 180px;background:#fff;color:var(--ink);min-width:0}
+.admin td .btn{white-space:nowrap}.admin h1{font-size:26px}.danger{background:#fff!important;color:#9F1D1D!important;border-color:#9F1D1D!important}
+.two{display:grid;align-items:start;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.sub{display:grid;gap:16px;margin-bottom:16px}
+dialog{border:0;border-radius:16px;padding:0;width:min(720px,calc(100vw - 32px));max-height:90vh;color:var(--ink)}dialog::backdrop{background:rgb(31 41 55/.5)}dialog form{border:0;box-shadow:none}
+.dlg{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;padding-block:12px;border-top:1px solid var(--line)}
+.off td{color:var(--soft)}.pick{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}

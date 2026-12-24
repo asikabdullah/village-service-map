@@ -1,0 +1,25 @@
+# Weekly copy of the whole database, kept 90 days under Actions > Backup.
+# Keep this repository PRIVATE if you use it: the file contains phone numbers. It refuses to run in a public repository.
+name: Backup
+on:
+  schedule: [{ cron: '17 20 * * 5' }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  backup:
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler d1 export village-service-map --remote --output backup.sql
+          grep -q "CREATE TABLE" backup.sql
+      - uses: actions/upload-artifact@v4
+        with: { name: database, path: backup.sql, retention-days: 90 }
